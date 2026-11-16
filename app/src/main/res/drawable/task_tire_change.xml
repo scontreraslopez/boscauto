@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder: cambiar ruedas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Neumático -->
+    <path
+        android:pathData="M12,2a10,10 0,1 0,0 20a10,10 0,1 0,0 -20z"
+        android:fillColor="#1E1B2E" />
+
+    <!-- Llanta -->
+    <path
+        android:pathData="M12,7a5,5 0,1 0,0 10a5,5 0,1 0,0 -10z"
+        android:fillColor="#9AA0A6" />
+
+    <!-- Tuerca central -->
+    <path
+        android:pathData="M12,10.5a1.5,1.5 0,1 0,0 3a1.5,1.5 0,1 0,0 -3z"
+        android:fillColor="#1E1B2E" />
+</vector>

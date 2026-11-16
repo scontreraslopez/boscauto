@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder: revisar frenos -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Disco -->
+    <path
+        android:pathData="M12,3a9,9 0,1 0,0 18a9,9 0,1 0,0 -18z"
+        android:fillColor="#9AA0A6" />
+
+    <!-- Centro -->
+    <path
+        android:pathData="M12,8.5a3.5,3.5 0,1 0,0 7a3.5,3.5 0,1 0,0 -7z"
+        android:fillColor="#1E1B2E" />
+
+    <!-- Pinza -->
+    <path
+        android:pathData="M17,10h4v4h-4z"
+        android:fillColor="#2F7FD8" />
+</vector>
