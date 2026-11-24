@@ -15,6 +15,65 @@ solo las pendientes, y una pantalla de detalle con las tareas de cada una.
 
 > Proyecto educativo y personal. Los datos son de ejemplo, escritos a mano.
 
+## Ámbito
+
+Boscauto imagina la PDA que lleva el técnico del taller. Por la mañana tiene la lista de órdenes
+de trabajo que debe atender. Según va terminando cada tarea, la marca como **finalizada**, y la
+orden sigue **pendiente** mientras le quede alguna tarea sin terminar.
+
+Por ahora queda fuera del alcance: usuarios y acceso, persistencia (los datos viven en memoria),
+altas y ediciones de vehículos u órdenes, y facturación o tiempos de trabajo.
+
+## Modelo de datos
+
+En el taller hay **vehículos**. Cada **orden de trabajo** relaciona un vehículo con una lista de
+**tareas**. Cada tarea es de uno de los cuatro tipos posibles y está finalizada o pendiente.
+
+```mermaid
+classDiagram
+    direction LR
+    WorkOrder "*" --> "1" Vehicle : vehículo
+    WorkOrder "1" *-- "*" Task : tareas
+    Task --> TaskType : tipo
+    class Vehicle {
+        +String plate
+        +String model
+    }
+    class WorkOrder {
+        +Int id
+        +Vehicle vehicle
+        +List~Task~ tasks
+        +isPending Boolean
+    }
+    class Task {
+        +TaskType type
+        +Boolean done
+    }
+    class TaskType {
+        <<enumeration>>
+        TIRE_CHANGE
+        OIL_CHANGE
+        AIR_REFILL
+        BRAKE_CHECK
+    }
+```
+
+| Entidad | Campos | Descripción |
+|---|---|---|
+| `Vehicle` | `plate: String`, `model: String` | Un vehículo del taller, identificado por su matrícula. |
+| `WorkOrder` | `id: Int`, `vehicle: Vehicle`, `tasks: List<Task>` | Relaciona un vehículo con sus tareas. `isPending` es `true` mientras haya alguna tarea sin terminar. |
+| `Task` | `type: TaskType`, `done: Boolean` | Una tarea de la orden. `done = false` significa pendiente y `true`, finalizada. |
+| `TaskType` | enum | Los cuatro tipos de tarea permitidos. |
+
+Tipos de tarea (`TaskType`):
+
+| Valor | Texto en la app |
+|---|---|
+| `TIRE_CHANGE` | Cambiar ruedas |
+| `OIL_CHANGE` | Cambiar aceite |
+| `AIR_REFILL` | Recargar aire |
+| `BRAKE_CHECK` | Revisar frenos |
+
 ## Qué hace ahora mismo
 
 - **Lista de órdenes** (`WorkOrderListScreen`): tarjetas con matrícula, modelo y "x/y tareas".

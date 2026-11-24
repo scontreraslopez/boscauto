@@ -1,9 +1,5 @@
-package net.iessochoa.sergiocontreras.boscauto.data
+package net.iessochoa.sergiocontreras.boscauto.model
 
-data class Vehicle(
-    val plate: String,
-    val model: String
-)
 
 data class WorkOrder(
     val id: Int,

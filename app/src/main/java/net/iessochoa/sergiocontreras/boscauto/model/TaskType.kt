@@ -1,4 +1,4 @@
-package net.iessochoa.sergiocontreras.boscauto.data
+package net.iessochoa.sergiocontreras.boscauto.model
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

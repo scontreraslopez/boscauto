@@ -1,5 +1,10 @@
 package net.iessochoa.sergiocontreras.boscauto.data
 
+import net.iessochoa.sergiocontreras.boscauto.model.Task
+import net.iessochoa.sergiocontreras.boscauto.model.TaskType
+import net.iessochoa.sergiocontreras.boscauto.model.Vehicle
+import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
+
 object WorkOrderRepository {
 
     fun getWorkOrders(): List<WorkOrder> = listOf(

@@ -24,6 +24,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 @Composable
 fun BoscautoApp() {
     BoscautoTheme {
+
         val workOrders = remember { WorkOrderRepository.getWorkOrders() }
         var showOnlyPending by remember { mutableStateOf(false) }
         val visibleWorkOrders = if (showOnlyPending) {

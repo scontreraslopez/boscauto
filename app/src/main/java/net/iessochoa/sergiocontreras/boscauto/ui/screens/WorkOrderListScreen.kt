@@ -2,11 +2,10 @@ package net.iessochoa.sergiocontreras.boscauto.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,7 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.boscauto.R
-import net.iessochoa.sergiocontreras.boscauto.data.WorkOrder
+import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.ui.components.WorkOrderCard
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
@@ -30,7 +29,8 @@ fun WorkOrderListScreen(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
     ) {
         FilterChip(
             selected = showOnlyPending,
@@ -40,11 +40,15 @@ fun WorkOrderListScreen(
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .align(Alignment.Start)
         )
-        LazyColumn(
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        // Esto debería ser una LazyColumn pero por simplificarlo
+        Column(
+            modifier = Modifier
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+
         ) {
-            items(workOrders, key = { it.id }) { workOrder ->
+            workOrders.forEach { workOrder ->
                 WorkOrderCard(
                     workOrder = workOrder,
                     onClick = { onWorkOrderClick(workOrder.id) }

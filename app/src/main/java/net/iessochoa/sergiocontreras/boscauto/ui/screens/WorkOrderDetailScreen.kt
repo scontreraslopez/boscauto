@@ -13,8 +13,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.boscauto.R
-import net.iessochoa.sergiocontreras.boscauto.data.Task
-import net.iessochoa.sergiocontreras.boscauto.data.WorkOrder
+import net.iessochoa.sergiocontreras.boscauto.model.Task
+import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.ui.components.TaskRow
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme

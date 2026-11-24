@@ -16,8 +16,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import net.iessochoa.sergiocontreras.boscauto.data.Task
-import net.iessochoa.sergiocontreras.boscauto.data.TaskType
+import net.iessochoa.sergiocontreras.boscauto.model.Task
+import net.iessochoa.sergiocontreras.boscauto.model.TaskType
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 @Composable
