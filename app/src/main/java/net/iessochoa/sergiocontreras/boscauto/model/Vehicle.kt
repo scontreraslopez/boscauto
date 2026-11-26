@@ -1,13 +1,11 @@
 package net.iessochoa.sergiocontreras.boscauto.model
 
 /**
- * Project: Boscauto
- * From: net.iessochoa.sergiocontreras.boscauto.data
- * Created by: Contr
- * On: 24/11/2026 at 13:57
- * Creado en Settings -> Editor -> File and Code Templates
+ * El vehículo al que se le hace una [WorkOrder].
+ *
+ * @property plate matrícula del vehículo (por ejemplo `"1234 BCD"`).
+ * @property model marca y modelo (por ejemplo `"Seat León"`).
  */
-
 data class Vehicle(
     val plate: String,
     val model: String
