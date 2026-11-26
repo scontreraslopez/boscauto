@@ -16,30 +16,30 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import net.iessochoa.sergiocontreras.boscauto.model.Task
 import net.iessochoa.sergiocontreras.boscauto.model.TaskType
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 @Composable
 fun TaskRow(
-    task: Task,
+    taskType: TaskType,
+    done: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val taskName = stringResource(task.type.labelRes)
+    val taskName = stringResource(taskType.labelRes)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
             .toggleable(
-                value = task.done,
+                value = done,
                 role = Role.Checkbox,
                 onValueChange = { onToggle() }
             )
             .padding(vertical = 8.dp)
     ) {
         Image(
-            painter = painterResource(task.type.iconRes),
+            painter = painterResource(taskType.iconRes),
             contentDescription = null,
             modifier = Modifier.size(40.dp)
         )
@@ -50,7 +50,7 @@ fun TaskRow(
                 .padding(horizontal = 12.dp)
         )
         Checkbox(
-            checked = task.done,
+            checked = done,
             onCheckedChange = null
         )
     }
@@ -61,7 +61,8 @@ fun TaskRow(
 fun TaskRowPreview() {
     BoscautoTheme {
         TaskRow(
-            task = Task(type = TaskType.OIL_CHANGE, done = false),
+            taskType = TaskType.OIL_CHANGE,
+            done = false,
             onToggle = {}
         )
     }

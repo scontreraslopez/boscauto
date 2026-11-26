@@ -2,7 +2,9 @@
     <string name="app_name">Boscauto</string>
     <string name="filter_only_pending">Solo pendientes</string>
     <string name="workorder_number">Orden %1$d</string>
-    <string name="workorder_tasks_progress">%1$d/%2$d tareas</string>
+    <string name="workorder_task_status">%1$s · %2$s</string>
+    <string name="status_done">Terminada</string>
+    <string name="status_pending">Pendiente</string>
     <string name="task_tire_change">Cambiar ruedas</string>
     <string name="task_oil_change">Cambiar aceite</string>
     <string name="task_air_refill">Recargar aire</string>

@@ -22,7 +22,6 @@ fun WorkOrderCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val doneTasks = workOrder.tasks.count { it.done }
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth()
@@ -39,7 +38,11 @@ fun WorkOrderCard(
                 style = MaterialTheme.typography.bodyMedium
             )
             Text(
-                text = stringResource(R.string.workorder_tasks_progress, doneTasks, workOrder.tasks.size),
+                text = stringResource(
+                    R.string.workorder_task_status,
+                    stringResource(workOrder.taskType.labelRes),
+                    stringResource(if (workOrder.done) R.string.status_done else R.string.status_pending)
+                ),
                 style = MaterialTheme.typography.bodySmall
             )
         }

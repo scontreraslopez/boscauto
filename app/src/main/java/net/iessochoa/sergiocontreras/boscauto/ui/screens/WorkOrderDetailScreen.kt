@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.boscauto.R
-import net.iessochoa.sergiocontreras.boscauto.model.Task
 import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.ui.components.TaskRow
@@ -22,7 +21,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 @Composable
 fun WorkOrderDetailScreen(
     workOrder: WorkOrder,
-    onTaskToggle: (Task) -> Unit,
+    onToggleDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -43,12 +42,11 @@ fun WorkOrderDetailScreen(
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(modifier = Modifier.height(16.dp))
-        workOrder.tasks.forEach { task ->
-            TaskRow(
-                task = task,
-                onToggle = { onTaskToggle(task) }
-            )
-        }
+        TaskRow(
+            taskType = workOrder.taskType,
+            done = workOrder.done,
+            onToggle = onToggleDone
+        )
     }
 }
 
@@ -58,7 +56,7 @@ fun WorkOrderDetailScreenPreview() {
     BoscautoTheme {
         WorkOrderDetailScreen(
             workOrder = WorkOrderRepository.getWorkOrders().first(),
-            onTaskToggle = {}
+            onToggleDone = {}
         )
     }
 }
