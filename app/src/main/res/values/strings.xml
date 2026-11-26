@@ -7,4 +7,6 @@
     <string name="task_oil_change">Cambiar aceite</string>
     <string name="task_air_refill">Recargar aire</string>
     <string name="task_brake_check">Revisar frenos</string>
+    <string name="back">Volver</string>
+
 </resources>
