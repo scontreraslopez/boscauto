@@ -92,15 +92,21 @@ Partido a partido 🙂. Iremos añadiendo piezas según las vayamos aprendiendo:
 - [x] Modelar las opciones con `enum` en lugar de `Int` (`TaskType`)
 - [x] Lista de órdenes con filtro "Solo pendientes"
 - [x] Pantalla de detalle de la orden (sin conectar todavía)
-- [ ] **Navegación** con Navigation Compose: lista → detalle pasando el `id`
-- [ ] **MVVM**: sacar el estado a un `ViewModel` con `StateFlow` (filtro y toggle de la tarea), que también sobrevive a la rotación
+- [ ] **Navegación** con Navigation 3: lista → detalle con claves `@Serializable` (`Home`, `Detail`)
+  y un `NavDisplay`. La `TopAppBar` cambia el título según la pantalla y solo muestra el botón de
+  volver cuando hay algo debajo en el back stack
+- [ ] **MVVM**: sacar el estado a un `ViewModel` con `StateFlow` (filtro, orden seleccionada y toggle
+  de la tarea), que también sobrevive a la rotación. Los eventos que llevan un valor lo reciben como
+  parámetro (`onShowOnlyPendingChange(Boolean)`)
 - [ ] **Pantalla resumen** stateless con las órdenes pendientes
 - [ ] Lo que vaya surgiendo…
 
 ## Stack
 
-- Kotlin 2.2
-- Jetpack Compose (BOM 2026.02) + Material 3
+- Kotlin 2.4
+- Jetpack Compose (BOM 2026.09) + Material 3
+- Navigation 3 (1.2) + kotlinx.serialization
+- Lifecycle 2.11 (ViewModel para Compose)
 - minSdk 26 · targetSdk 37
 
 ## Estructura
