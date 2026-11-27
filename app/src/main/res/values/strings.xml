@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Boscauto</string>
+    <string name="title_work_orders">Órdenes de trabajo</string>
+    <string name="title_work_order_detail">Detalle de la orden</string>
     <string name="filter_only_pending">Solo pendientes</string>
     <string name="workorder_number">Orden %1$d</string>
     <string name="workorder_task_status">%1$s · %2$s</string>

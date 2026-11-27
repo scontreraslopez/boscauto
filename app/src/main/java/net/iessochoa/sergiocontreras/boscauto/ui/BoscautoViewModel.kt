@@ -30,4 +30,10 @@ class BoscautoViewModel: ViewModel() {
             currentState.copy(workOrders = updatedWorkOrders)
         }
     }
+
+    fun onShowOnlyPendingChange(showOnlyPending: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(showOnlyPending = showOnlyPending)
+        }
+    }
 }
