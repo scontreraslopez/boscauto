@@ -28,7 +28,7 @@ fun BoscautoApp() {
         val workOrders = remember { WorkOrderRepository.getWorkOrders() }
         var showOnlyPending by remember { mutableStateOf(false) }
         val visibleWorkOrders = if (showOnlyPending) {
-            workOrders.filter { it.isPending }
+            workOrders.filter { !it.done }
         } else {
             workOrders
         }
