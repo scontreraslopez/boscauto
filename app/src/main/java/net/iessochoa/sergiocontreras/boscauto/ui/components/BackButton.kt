@@ -12,7 +12,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 /**
  * Botón con una flecha hacia atrás, pensado para el `navigationIcon` de la TopAppBar.
  *
- * Es un componente "tonto": no sabe nada de la navegación. Solo avisa de que se ha
+ * Es un componente Stateless: no sabe nada de la navegación. Solo avisa de que se ha
  * pulsado mediante [onClick], y es quien lo usa el que decide qué hacer
  * (normalmente quitar la última pantalla del back stack).
  *
