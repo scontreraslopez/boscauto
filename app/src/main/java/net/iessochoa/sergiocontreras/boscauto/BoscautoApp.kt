@@ -6,7 +6,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
+import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
+import net.iessochoa.sergiocontreras.boscauto.navigation.DetailScreen
+import net.iessochoa.sergiocontreras.boscauto.navigation.ListScreen
+import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderDetailScreen
 import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderListScreen
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
@@ -38,11 +45,15 @@ fun BoscautoApp() {
         val workOrders = remember { WorkOrderRepository.getWorkOrders() }
 
         /*
-         * TODO (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
+         * DONE (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
          *  Para ir a otra pantalla se añade su clave (`add`); para volver se quita la última
          *  (`removeLastOrNull`).
          *
          */
+        val backStack = rememberNavBackStack(ListScreen)
+
+        val provisionalWorkOrder = WorkOrderRepository.ERROR_WORK_ORDER
+
 
         /*
          * TODO (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
@@ -55,16 +66,34 @@ fun BoscautoApp() {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
             /*
-             * TODO (C3 · Navegación) Implementa el NavDisplay. No olvides pasarle a NavDisplay el
+             * DONE (C3 · Navegación) Implementa el NavDisplay. No olvides pasarle a NavDisplay el
              *  `Modifier.padding(innerPadding)`.
              *
 
              */
-            WorkOrderListScreen(
-                workOrders = workOrders,
-                onWorkOrderClick = { },
-                modifier = Modifier.padding(innerPadding)
+
+            NavDisplay(
+                backStack = backStack,
+                onBack = { backStack.removeLastOrNull() },
+                modifier = Modifier.padding(innerPadding),
+                entryProvider = entryProvider {
+                    entry<ListScreen> {
+                        WorkOrderListScreen(
+                            workOrders = workOrders,
+                            onWorkOrderClick = {
+                                backStack.add(DetailScreen) // Provisional
+                            },
+                        )
+                    }
+                    entry<DetailScreen> {
+                        WorkOrderDetailScreen(
+                            workOrder = provisionalWorkOrder
+                        )
+                        // entry<Progress> igual, con uiState
+                    }
+                }
             )
         }
     }
+
 }
