@@ -1,7 +1,9 @@
 package net.iessochoa.sergiocontreras.boscauto.ui
 
+import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
+
 /*
- * TODO (B1 · MVVM) Crea aquí el estado de la UI: `data class BoscautoUiState(...)`.
+ * DONE (B1 · MVVM) Crea aquí el estado de la UI: `data class BoscautoUiState(...)`.
  *
  * Pistas:
  *  - Es una "foto" de todo lo que la UI necesita para pintarse. Solo datos, nada de lógica de
@@ -15,3 +17,9 @@ package net.iessochoa.sergiocontreras.boscauto.ui
  *  - Para la orden seleccionada basta con guardar la id, luego puedes filtrar getWorkOrder(id) para obtener la orden completa.
  *
  */
+
+data class BoscautoUiState (
+    val workOrderList: List<WorkOrder>,
+    val showOnlyPending: Boolean,
+    val selectedWorkOrderId: Int
+)
