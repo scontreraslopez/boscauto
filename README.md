@@ -1,33 +1,115 @@
 # Boscauto 🔧
 
-Es una aplicación para llevar las órdenes de trabajo de un taller: cada orden va contra un
-vehículo y tiene **una** tarea (cambiar ruedas, cambiar aceite, revisar frenos…).
-Una excusa para practicar navegación, estado y MVVM.
+Boscauto es la PDA del técnico de un taller. Cada coche que entra lleva una **orden de trabajo**
+con **una** tarea: cambiar ruedas, cambiar aceite, recargar aire o revisar frenos. Por la mañana
+el técnico ve la lista de órdenes que tiene que atender. Cuando acaba la tarea de una orden, la
+marca como **terminada**. Hasta entonces la orden sigue **pendiente**.
 
-## ¿De qué va?
+Es el proyecto del examen: con él vas a practicar composición, estado, MVVM y navegación.
+**Este README es el enunciado.**
 
-En un taller, cada coche entra con una **orden de trabajo** que dice qué hay que hacer. Cuando el
-trabajo está hecho se marca como terminado, y hasta entonces la orden queda pendiente.
+> Proyecto educativo. Los datos son de ejemplo, escritos a mano.
 
-Boscauto reproduce esa idea a pequeña escala: una lista de órdenes que se puede filtrar para ver
-solo las pendientes, y una pantalla de detalle con la tarea de cada una.
+## ⚠️ Antes de empezar, lee esto
 
-> Proyecto educativo y personal. Los datos son de ejemplo, escritos a mano.
+Tómate **10 minutos** para leer este documento entero y para probar la app antes de escribir código.
+No es tiempo perdido.
 
-## Ámbito
+**Este enunciado es tu brújula.** El examen es una secuencia de ejercicios cortos, agrupados en
+tres bloques (**A**, **B** y **C**). Cada ejercicio tiene un identificador (**A1**, **A2**… **C4**)
+y en el código hay un `TODO` con ese mismo identificador. En todo momento tienes que saber en qué
+ejercicio estás.
 
-Boscauto imagina la PDA que lleva el técnico del taller. Por la mañana tiene la lista de órdenes
-de trabajo que debe atender. Cuando termina la tarea de una orden, la marca como **finalizada**;
-mientras no lo haga, la orden sigue **pendiente**.
+Reglas del juego:
 
-Por ahora queda fuera del alcance: usuarios y acceso, persistencia (los datos viven en memoria),
-altas y ediciones de vehículos u órdenes, y facturación o tiempos de trabajo.
+- **Hay una ruta sugerida** (apartado 7): primero una app que funcione y luego a subir nota.
+  Es una sugerencia: hazlo en el orden en que te sientas más cómodo. Dentro de cada bloque, eso
+  sí, ve en orden (A2 antes que A3, B1 → B2 → B3, C1 → C2 → C3 → C4).
+- **Si un ejercicio se te atasca, no te quedes ahí.** Déjalo compilando y pasa a otro.
+- **Al terminar cada ejercicio la app debe compilar.** Si un ejercicio rompe la compilación a
+  propósito, su `TODO` te avisa (⚠️) y te dice en qué ejercicio se arregla.
+- **Antes de saltar, deja el proyecto compilando.** Deshaz con `Ctrl+Z` o, en el archivo,
+  clic derecho → **Local History → Show History** y vuelve a una versión anterior. También puedes utilizar git.
+- **El "cómo" está en el código.** Cada ejercicio tiene un comentario `TODO (A1 · …)` con pistas
+  paso a paso. Para verlos todos: **View → Tool Windows → TODO**.
+- **No hace falta tocar** `MainActivity`, `model/`, `data/`, `ui/theme/`, `strings.xml` ni
+  `BackButton`.
 
-## Modelo de datos
+## 1. Así se ve terminada
 
-En el taller hay **vehículos**. Cada **orden de trabajo** relaciona un vehículo con **una tarea**,
-que es de uno de los cuatro tipos posibles y está finalizada o pendiente. El modelo es plano: no
-hay listas anidadas.
+Este es el recorrido completo con la app acabada. Léelo de izquierda a derecha y de arriba abajo:
+
+| 1. Lista de órdenes | 2. Filtro *Solo pendientes* | 3. Detalle de la orden pulsada |
+|:---:|:---:|:---:|
+| ![Lista con las ocho órdenes, pendientes y terminadas](docs/screenshots/01-lista.png) | ![Con el filtro activo solo quedan las pendientes](docs/screenshots/02-filtro.png) | ![Detalle de la orden 1 con la flecha de volver](docs/screenshots/03-detalle.png) |
+| Las 8 órdenes. Sin flecha de volver: es la primera pantalla. | Solo quedan las pendientes. | Título nuevo y flecha de volver. La tarea está sin marcar. |
+
+| 4. Se marca la tarea | 5. Se vuelve a la lista | 6. Se quita el filtro |
+|:---:|:---:|:---:|
+| ![La tarea Cambiar aceite marcada como hecha](docs/screenshots/04-tarea-marcada.png) | ![Lista filtrada sin la orden 1234 BCD](docs/screenshots/05-volver-con-filtro.png) | ![Lista completa con la orden 1234 BCD terminada](docs/screenshots/06-lista-terminada.png) |
+| Al tocar la fila se marca la casilla. | El filtro sigue activo y 1234 BCD ya no sale, porque ya no está pendiente. | 1234 BCD aparece como **Terminada**: el cambio del detalle llega a la lista. |
+
+- **Lista** (`WorkOrderListScreen`): todas las órdenes. El chip *Solo pendientes* oculta las
+  terminadas.
+- **Detalle** (`WorkOrderDetailScreen`): la orden que has pulsado. Al tocar la fila de la tarea se
+  marca o se desmarca como hecha, y **ese cambio se ve en la lista** al volver.
+- **Barra superior**: el título cambia según la pantalla. La flecha de volver solo aparece en el
+  detalle.
+
+## 2. Qué se evalúa y cómo se corrige
+
+| Bloque | Qué demuestra | Ejercicios | Puntos |
+|---|---|---|---|
+| **A · Composición y estado** | Maquetar un componente con `Column` y `Text`, y convertir componentes *stateful* en *stateless* (*state hoisting*) | A1, A2, A3, A4 | 3 |
+| **B · MVVM** | Sacar el estado a un `UiState` + `ViewModel` con `StateFlow` | B1, B2, B3 | 4 |
+| **C · Navegación** | Navegar lista → detalle con Navigation 3 y una `TopAppBar` | C1, C2, C3, C4 | 3 |
+
+**Reglas generales**
+
+1. ⛔ **Si el proyecto no compila, o la app se cierra al arrancar, la nota es 0.** Se corrige tal
+   cual lo entregas: no se arregla nada al corregir.
+2. **Solo puntúa lo que funciona.** Un nivel se consigue cuando lo que describe se ve funcionando
+   en la app o en la *preview*. El código comentado o que no se ejecuta no cuenta.
+3. **Los niveles se acumulan.** Para tener un nivel tienes que cumplir también los anteriores.
+   Cuenta el nivel más alto al que llegas, no se suman niveles sueltos.
+
+**Bloque A · Composición y estado (3 puntos)**
+
+| Parte | Nivel | Qué hace falta | Nota |
+|---|---|---|---|
+| Composición (A1) | 0 | La tarjeta sigue en una línea, o enseña `OIL_CHANGE` o `false` | 0 |
+| | 1 | Tres líneas, pero falta el estilo o el margen | 0,5 |
+| | 2 | Igual que la captura, con los textos de `strings.xml` | 1 |
+| Estado (A2–A4) | 0 | Ningún componente es *stateless* | 0 |
+| | 1 | A2 + A3 **o** A4 funcionan, y las *previews* compilan | 1 |
+| | 2 | A2 + A3 **y** A4 | 1,5 |
+| | 3 | Lo anterior, sin ningún `remember` de estado en los componentes y con las firmas valor + evento exactas | 2 |
+
+**Bloque B · MVVM (4 puntos)**
+
+| Nivel | Qué hace falta | Nota |
+|---|---|---|
+| 0 | No hay `UiState`, o el ViewModel no se puede usar | 0 |
+| 1 | B1: `data class` con `val` que guarda lo que necesita la UI (la lista, el filtro y el id de la orden seleccionada) | 0,5 |
+| 2 | B2: `MutableStateFlow` privado, `StateFlow` público y eventos con `update { it.copy(...) }` | 1,5 |
+| 3 | **B3: conectado, y el filtro sobrevive a la rotación** | 3 |
+| 4 | Los tres eventos funcionan bien (el *toggle* sin modificar la lista original) y no queda estado en `BoscautoApp` | 4 |
+
+**Bloque C · Navegación (3 puntos)**
+
+| Nivel | Qué hace falta | Nota |
+|---|---|---|
+| 0 | No hay claves | 0 |
+| 1 | C1 + C2: claves `@Serializable` que son `NavKey`, y back stack creado | 0,5 |
+| 2 | **C3: al pulsar una orden se ve su detalle, y *atrás* vuelve a la lista** (vale la versión sin ViewModel que propone su `TODO`) | 1,5 |
+| 3 | C4: el título cambia según la pantalla, y la flecha solo sale en el detalle y vuelve | 2,5 |
+| 4 | Todo integrado: el recorrido de las capturas del apartado 1 funciona entero (la tarea marcada se ve en la lista y el filtro se mantiene al volver) | 3 |
+
+## 3. Modelo de datos
+
+El modelo ya está hecho (`model/`) y **no tienes que cambiarlo**. En el taller hay **vehículos**.
+Cada **orden de trabajo** relaciona un vehículo con **una tarea**, que es de uno de los cuatro
+tipos posibles y está terminada o pendiente. El modelo es plano: no hay listas anidadas.
 
 ```mermaid
 classDiagram
@@ -53,80 +135,103 @@ classDiagram
     }
 ```
 
-| Entidad | Campos | Descripción |
+| Clase | Campos | Para qué sirve |
 |---|---|---|
-| `Vehicle` | `plate: String`, `model: String` | Un vehículo del taller, identificado por su matrícula. |
-| `WorkOrder` | `id: Int`, `vehicle: Vehicle`, `taskType: TaskType`, `done: Boolean` | Relaciona un vehículo con su tarea. `done = false` significa pendiente y `true`, finalizada. |
-| `TaskType` | enum | Los cuatro tipos de tarea permitidos. |
+| `Vehicle` | `plate: String`, `model: String` | El coche de la orden: matrícula (`"1234 BCD"`) y modelo (`"Seat León"`). |
+| `WorkOrder` | `id: Int`, `vehicle: Vehicle`, `taskType: TaskType`, `done: Boolean` | Una orden de trabajo. `done = false` → pendiente; `done = true` → terminada. |
+| `TaskType` | enum | Los 4 tipos de tarea. Cada uno guarda el id de su texto (`labelRes`) y de su icono (`iconRes`). |
 
-Tipos de tarea (`TaskType`):
-
-| Valor | Texto en la app |
+| Valor de `TaskType` | Texto en la app |
 |---|---|
 | `TIRE_CHANGE` | Cambiar ruedas |
 | `OIL_CHANGE` | Cambiar aceite |
 | `AIR_REFILL` | Recargar aire |
 | `BRAKE_CHECK` | Revisar frenos |
 
-## Qué hace ahora mismo
+Las tres son `data class` (o `enum`) con todas sus propiedades `val`: **no se modifican**. Para
+"cambiar" una orden se crea una copia con `copy(...)`.
 
-- **Lista de órdenes** (`WorkOrderListScreen`): tarjetas con matrícula, modelo y "tarea · estado"
-  (p. ej. "Cambiar aceite · Pendiente").
-  Un `FilterChip` "Solo pendientes" filtra la lista. El estado del filtro vive en `BoscautoApp`
-  y la pantalla solo lo recibe (*state hoisting*).
-- **Detalle de la orden** (`WorkOrderDetailScreen`): cabecera con el vehículo y la fila de su
-  tarea. `TaskRow` es un `toggleable` con `Role.Checkbox`, así que toda la fila es el control.
-  Todavía no está conectada a la lista ni cambia nada.
-- **Tipos de tarea con `enum class`** (`TaskType`): cada tipo guarda su `@StringRes` y su
-  `@DrawableRes`. Los iconos son VectorDrawables sencillos en `res/drawable/task_*.xml`, de momento
-  como placeholder.
-- **Datos de ejemplo** (`WorkOrderRepository`): ocho órdenes escritas a mano, tres de ellas ya
-  completadas para que el filtro tenga algo que quitar. `getWorkOrder(id)` busca una por id y, si no
-  existe, devuelve `ERROR_WORK_ORDER` en lugar de `null`.
+## 4. De dónde salen los datos
 
-## Hoja de ruta
+De `data/WorkOrderRepository`. Es un `object`, así que lo usas directamente, sin crearlo:
 
-Partido a partido 🙂. Iremos añadiendo piezas según las vayamos aprendiendo:
+| Función | Devuelve |
+|---|---|
+| `WorkOrderRepository.getWorkOrders()` | La lista con las **8 órdenes** de ejemplo (3 ya terminadas). |
+| `WorkOrderRepository.getWorkOrder(id)` | La orden con ese id. Si no existe, **no devuelve `null`**: devuelve `WorkOrderRepository.ERROR_WORK_ORDER` (id `-1`). |
 
-- [x] Componentes Compose reutilizables y estado elevado
-- [x] Modelar las opciones con `enum` en lugar de `Int` (`TaskType`)
-- [x] Lista de órdenes con filtro "Solo pendientes"
-- [x] Pantalla de detalle de la orden (sin conectar todavía)
-- [ ] **Navegación** con Navigation 3: lista → detalle con claves `@Serializable` (`HomeScreenKey`, `DetalScreenKey`)
-  y un `NavDisplay`. La `TopAppBar` cambia el título según la pantalla y solo muestra el botón de
-  volver cuando hay algo debajo en el back stack
-- [ ] **MVVM**: sacar el estado a un `ViewModel` con `StateFlow` (filtro, orden seleccionada y toggle
-  de la tarea), que también sobrevive a la rotación. Los eventos que llevan un valor lo reciben como
-  parámetro (`onShowOnlyPendingChange(Boolean)`)
-- [ ] **Pantalla resumen** stateless con las órdenes pendientes
-- [ ] Lo que vaya surgiendo…
+Los datos están en memoria: cada vez que arrancas la app vuelven a estar como al principio. Es
+normal.
 
-## Stack
-
-- Kotlin 2.4
-- Jetpack Compose (BOM 2026.09) + Material 3
-- Navigation 3 (1.2) + kotlinx.serialization
-- Lifecycle 2.11 (ViewModel para Compose)
-- minSdk 26 · targetSdk 37
-
-## Estructura
+## 5. Mapa del proyecto
 
 ```
 app/src/main/java/net/iessochoa/sergiocontreras/boscauto/
-├── MainActivity.kt
-├── BoscautoApp.kt           # Raíz de la UI: tema + Scaffold
-├── BoscautoUiState.kt       # Estado de la UI (para el paso a MVVM)
-├── BoscautoViewModel.kt     # ViewModel vacío (para el paso a MVVM)
-├── data/                    # WorkOrderRepository
-├── model/                   # WorkOrder, Vehicle, TaskType
+├── BoscautoApp.kt                 ✏️ C2, C3, C4, B3 (y de paso A3, A4) · raíz de la UI: tema + Scaffold
+├── MainActivity.kt                   (no se toca)
+├── data/WorkOrderRepository.kt       (no se toca) los datos
+├── model/                            (no se toca) WorkOrder, Vehicle, TaskType
+├── navigation/Keys.kt             ✏️ C1 · vacío
 └── ui/
-    ├── components/          # WorkOrderCard, TaskRow, BackButton
-    ├── screens/             # WorkOrderListScreen, WorkOrderDetailScreen
-    └── theme/               # Colores, tipografía y tema
+    ├── BoscautoUiState.kt         ✏️ B1 · vacío
+    ├── BoscautoViewModel.kt       ✏️ B2 · ViewModel vacío
+    ├── components/
+    │   ├── WorkOrderCard.kt       ✏️ A1  👀 y además, ejemplo de componente stateless
+    │   ├── TaskRow.kt             ✏️ A2
+    │   └── BackButton.kt             (no se toca) lo usarás en C4
+    ├── screens/
+    │   ├── WorkOrderDetailScreen.kt  ✏️ A3
+    │   └── WorkOrderListScreen.kt    ✏️ A4
+    └── theme/                        (no se toca) colores, tipografía y tema
 ```
 
-## Cómo ejecutarla
+Stack: Kotlin 2.4 · Jetpack Compose (BOM 2026.09) + Material 3 · Navigation 3 (1.2) +
+kotlinx.serialization · Lifecycle 2.11 (ViewModel para Compose) · minSdk 26 · targetSdk 37.
 
-1. Abre el proyecto en Android Studio.
-2. Espera a que termine la sincronización de Gradle.
-3. Ejecuta la configuración `app` en un emulador o en un dispositivo con Android 8.0 (API 26) o superior.
+## 6. Prueba la app antes de tocar nada
+
+1. Abre el proyecto en Android Studio y espera a que termine la sincronización de Gradle.
+2. Ejecuta la configuración `app` en un emulador o en un dispositivo con Android 8.0 (API 26) o
+   superior.
+
+La app arranca y enseña la lista, pero está a medio hacer **a propósito**. Fíjate en esto:
+
+| Si haces esto… | …pasa esto ❌ | Se resuelve al implementar |
+|---|---|---|
+| Miras las tarjetas de la lista | Todo en una línea, pegado al borde y con `OIL_CHANGE false` | A1 |
+| Abres `TaskRow.kt` | Guarda su propio `done` con `remember`: la casilla se marca, pero el cambio no sale de la fila | A2, A3 |
+| Activas *Solo pendientes* y rotas la pantalla | El filtro se pierde | A4, B1, B2, B3 |
+| Pulsas una orden | No pasa nada: no hay navegación | C1, C2, C3 |
+| Buscas la pantalla de detalle | Solo se ve en su *preview* | C3 |
+| Buscas la barra de arriba con el título | No hay | C4 |
+
+## 7. Ejercicios
+
+Mucha gente se pone nerviosa y empieza a picar código sin saber muy bien por dónde ni para qué.
+Tranquilidad: si has leído hasta aquí, ya sabes de qué va la app, cómo son los datos, dónde está
+cada cosa y cómo se corrige. Ahora, ejercicio a ejercicio.
+
+> En cada ejercicio, **lee el `TODO` del archivo entero antes de escribir**. Los pasos vienen
+> numerados.
+
+### Ruta sugerida: primero un MVP
+
+Es una **sugerencia**, no una obligación. Si te sientes más cómodo haciendo los bloques en orden
+(A → B → C) o de otra forma, adelante. Cuando un ejercicio cambia según lo que ya tengas hecho, su
+`TODO` te lo dice (busca *«¿Ya tienes…?»*).
+
+La idea de la ruta es tener cuanto antes una app que **funcione**, un MVP (lista → detalle →
+volver), y a partir de ahí ir subiendo nota. Así, pase lo que pase, entregas algo que compila y se
+puede usar.
+
+| Fase | Ejercicios | Qué tienes al acabar |
+|---|---|---|
+| 0 · Calentamiento (10 min como mucho) | A1 | Las tarjetas de la lista se ven bien |
+| 1 · MVP | C1 → C2 → C3 → C4 | La app navega: lista → detalle → volver, con título y flecha |
+| 2 · El ViewModel | B1 → B2 | El ViewModel existe y compila, aunque todavía no se usa |
+| 3 · Estado | A2 → A3 → A4 | Los componentes son *stateless* |
+| 4 · Conectar | B3 | El filtro sobrevive a la rotación y la tarea marcada se ve en la lista |
+| 5 · Repaso | — | Compruebas que compila y repasas el recorrido de las capturas (apartado 1) |
+
+¿Por qué B3 va al final? Porque conecta el ViewModel con las pantallas, y para conectarlas tienen
+que recibir el estado por parámetro: eso es justo lo que haces en A2–A4.
