@@ -1,5 +1,8 @@
 package net.iessochoa.sergiocontreras.boscauto.navigation
 
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
 /*
  * TODO (C1 · Navegación) Define aquí las claves de navegación de Navigation 3.
  *
@@ -9,3 +12,8 @@ package net.iessochoa.sergiocontreras.boscauto.navigation
  *  - No te olvides de los decoradores las interfaces que hay que implementar
  *
  */
+
+@Serializable
+object ListScreen: NavKey
+
+object DetailScreen: NavKey
