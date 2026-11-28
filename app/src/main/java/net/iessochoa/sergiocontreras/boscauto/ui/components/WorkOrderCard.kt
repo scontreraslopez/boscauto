@@ -15,7 +15,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *  y el evento `onClick`), pero está fatal maquetada: todo sale en una línea, pegado al borde, y
  *  enseña `OIL_CHANGE` y `false` en lugar de textos para personas.
  *
- *  Déjala así (es la tarjeta de la captura 1 del README):
+ *  Déjala así (es la tarjeta de la captura 1 del README, apartado 1):
  *
  *      ┌────────────────────────────────┐
  *      │ 1234 BCD                       │  ← matrícula          · titleMedium

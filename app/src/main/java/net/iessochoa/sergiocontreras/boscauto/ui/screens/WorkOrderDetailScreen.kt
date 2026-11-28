@@ -25,6 +25,9 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *          onToggleDone: () -> Unit,
  *   2. Llama a TaskRow con `done = workOrder.done` y `onToggle = onToggleDone`.
  *   3. Actualiza la preview de abajo con la firma nueva.
+ *   4. ¿Ya tienes el NavDisplay (C3)? Entonces BoscautoApp deja de compilar, porque la entry
+ *      del detalle no le pasa el evento. De momento pásale `onToggleDone = { }`. En B3 lo
+ *      conectarás al ViewModel.
  */
 @Composable
 fun WorkOrderDetailScreen(

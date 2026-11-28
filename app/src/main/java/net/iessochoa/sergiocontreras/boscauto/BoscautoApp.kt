@@ -13,34 +13,41 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 /**
  * Raíz de la UI: aplica el tema y monta el `Scaffold`.
  *
- * Ahora mismo solo enseña la lista. ⚠️ Antes de tocar nada, lee ENUNCIADO.md (raíz del
- * proyecto): te dice en qué orden hacer los `TODO` y qué hacer si uno no te sale.
+ * Ahora mismo solo enseña la lista. ⚠️ Antes de tocar nada, lee el README.md (raíz del
+ * proyecto). Es el enunciado: te explica cada ejercicio y qué hacer si uno no te sale.
  *
  *  A · Composición y estado  A1 WorkOrderCard · A2 TaskRow · A3 WorkOrderDetailScreen
  *                            · A4 WorkOrderListScreen
  *  B · MVVM                  B1 BoscautoUiState · B2 BoscautoViewModel · B3 conectarlo aquí
  *  C · Navegación            C1 Keys.kt · C2 back stack · C3 NavDisplay · C4 TopAppBar
  *                            (C2–C4, aquí)
+ *
+ *  Ruta sugerida (no obligatoria): A1 → C1 C2 C3 C4 → B1 B2 → A2 A3 A4 → B3
  */
 @Composable
 fun BoscautoApp() {
     BoscautoTheme {
 
         /*
-         * TODO (B3 · MVVM) El estado ya no se crea aquí con `remember` (ni la lista ni el filtro
-         *  que subiste en A4): lo da el ViewModel.
-         *  - Recibe el ViewModel como parámetro de BoscautoApp con un valor por defecto:
-         *        viewModel: BoscautoViewModel = viewModel()
-         *  - Lee el estado con
-         *        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-         *  - El filtrado se queda aquí, pero ahora a partir de `uiState.workOrders` y
-         *    `uiState.showOnlyPending`.
-         *  - Los eventos de las pantallas llaman a funciones del ViewModel; puedes pasarlas
-         *    como referencia: `viewModel::onAlgo`.
-         *  - Comprueba que, al rotar la pantalla, el filtro sigue como estaba.
+         * TODO (B3 · MVVM) Conecta el ViewModel. Desde aquí, BoscautoApp ya no guarda estado
+         *  con `remember` (solo el back stack): ni la lista, ni el filtro que subiste en A4, ni
+         *  el id de la orden que guardaste en C3. Todo eso lo da el ViewModel.
+         *   1. Recibe el ViewModel como parámetro de BoscautoApp con un valor por defecto:
+         *          viewModel: BoscautoViewModel = viewModel()
+         *   2. Lee el estado:
+         *          val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+         *   3. Lista: el filtrado se queda aquí, pero ahora a partir de `uiState.workOrders` y
+         *      `uiState.showOnlyPending`. El evento del chip va al ViewModel.
+         *   4. Al pulsar una orden: avisa al ViewModel (con el id) y después navega al detalle.
+         *   5. Detalle: la orden sale del `uiState` y `onToggleDone` va al ViewModel.
+         *   6. Borra los `remember` que ya no hacen falta.
+         *  Las funciones del ViewModel se pueden pasar como referencia: `viewModel::onAlgo`.
+         *  ¿Te falta algo del bloque A? Conecta solo lo que tengas (sin A4, solo la lista; sin A3,
+         *  el detalle sin evento).
          *
          *  Imports: androidx.lifecycle.viewmodel.compose.viewModel
          *           androidx.lifecycle.compose.collectAsStateWithLifecycle
+         *           androidx.compose.runtime.getValue
          */
         val workOrders = remember { WorkOrderRepository.getWorkOrders() }
 
@@ -49,6 +56,8 @@ fun BoscautoApp() {
          *        val backStack = rememberNavBackStack(HomeScreenKey)
          *  Para ir a otra pantalla se añade su clave (`add`); para volver se quita la última
          *  (`removeLastOrNull`).
+         *
+         *  Imports: androidx.navigation3.runtime.rememberNavBackStack
          */
 
         /*
@@ -66,19 +75,26 @@ fun BoscautoApp() {
             /*
              * TODO (C3 · Navegación) Sustituye la llamada directa a WorkOrderListScreen por un
              *  `NavDisplay(backStack = ..., onBack = ..., entryProvider = entryProvider { ... })`
-             *  con una `entry<...>` por cada clave:
-             *   - HomeScreenKey  -> WorkOrderListScreen. Al pulsar una orden se guarda cuál es
-             *                       (evento del ViewModel) y se navega al detalle.
-             *   - DetalScreenKey -> WorkOrderDetailScreen con la orden seleccionada. Al pulsar
-             *                       la fila de la tarea se marca/desmarca como hecha.
-             *  No olvides pasarle a NavDisplay el `Modifier.padding(innerPadding)`.
+             *  con una `entry<...>` por cada clave. No olvides pasarle a NavDisplay el
+             *  `Modifier.padding(innerPadding)`.
              *
-             *  Plan B (sin ViewModel): guarda el id pulsado con `remember` aquí mismo y busca
-             *  la orden con `WorkOrderRepository.getWorkOrder(id)`.
+             *  Primera versión, sin ViewModel (si sigues la ruta sugerida, es la que toca):
+             *   1. Arriba, junto al back stack, guarda el id de la orden pulsada:
+             *          var selectedId by remember { mutableIntStateOf(-1) }
+             *   2. entry<HomeScreenKey>  -> WorkOrderListScreen. Al pulsar una orden, guarda su
+             *                               id en `selectedId` y navega al detalle.
+             *   3. entry<DetalScreenKey> -> WorkOrderDetailScreen con la orden
+             *                               `WorkOrderRepository.getWorkOrder(selectedId)`.
+             *  Con esta versión, marcar la tarea todavía no llega a la lista: eso se conecta en B3.
+             *
+             *  ¿Ya tienes el ViewModel conectado (B3)? Entonces no hace falta el `remember`: al
+             *  pulsar, avisa al ViewModel, y el detalle usa la orden del `uiState`.
              *
              *  Imports: androidx.navigation3.runtime.entryProvider
-             *           androidx.navigation3.runtime.rememberNavBackStack
              *           androidx.navigation3.ui.NavDisplay
+             *           androidx.compose.runtime.mutableIntStateOf
+             *           androidx.compose.runtime.getValue
+             *           androidx.compose.runtime.setValue
              */
             WorkOrderListScreen(
                 workOrders = workOrders,
