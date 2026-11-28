@@ -18,10 +18,17 @@ import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.ui.components.TaskRow
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
+/*
+ * TODO (Estado · 2) Cuando `TaskRow` sea stateless, esta pantalla tiene que pasarle el valor
+ *  y el evento. Pero la pantalla tampoco guarda estado: el evento lo sube hacia arriba.
+ *   1. Añade a la firma el parámetro:
+ *          onToggleDone: () -> Unit,
+ *   2. Llama a TaskRow con `done = workOrder.done` y `onToggle = onToggleDone`.
+ *   3. Actualiza la preview de abajo con la firma nueva.
+ */
 @Composable
 fun WorkOrderDetailScreen(
     workOrder: WorkOrder,
-    onToggleDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -44,8 +51,7 @@ fun WorkOrderDetailScreen(
         Spacer(modifier = Modifier.height(16.dp))
         TaskRow(
             taskType = workOrder.taskType,
-            done = workOrder.done,
-            onToggle = onToggleDone
+            initialDone = workOrder.done
         )
     }
 }
@@ -55,8 +61,7 @@ fun WorkOrderDetailScreen(
 fun WorkOrderDetailScreenPreview() {
     BoscautoTheme {
         WorkOrderDetailScreen(
-            workOrder = WorkOrderRepository.getWorkOrders().first(),
-            onToggleDone = {}
+            workOrder = WorkOrderRepository.getWorkOrders().first()
         )
     }
 }

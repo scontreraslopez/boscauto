@@ -9,6 +9,10 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -19,13 +23,29 @@ import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.boscauto.model.TaskType
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
+/*
+ * TODO (Estado · 1) Este componente es STATEFUL: guarda su propio `done` con `remember`.
+ *  Por eso la casilla se marca, pero el cambio no sale de aquí (la lista sigue diciendo
+ *  "Pendiente") y se pierde al rotar.
+ *
+ *  Conviértelo en STATELESS (state hoisting):
+ *   1. Borra el `var done by remember { ... }`.
+ *   2. Cambia el parámetro `initialDone` por estos dos:
+ *          done: Boolean,          // el valor, viene de fuera
+ *          onToggle: () -> Unit,   // el evento, avisa hacia fuera
+ *   3. En `toggleable`, en lugar de cambiar `done`, llama a `onToggle()`.
+ *   4. Actualiza la preview de abajo con la firma nueva.
+ *
+ *  Fíjate en `WorkOrderCard`: es un ejemplo de componente que ya es stateless.
+ */
 @Composable
 fun TaskRow(
     taskType: TaskType,
-    done: Boolean,
-    onToggle: () -> Unit,
+    initialDone: Boolean,
     modifier: Modifier = Modifier
 ) {
+    var done by remember { mutableStateOf(initialDone) }
+
     val taskName = stringResource(taskType.labelRes)
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -34,7 +54,7 @@ fun TaskRow(
             .toggleable(
                 value = done,
                 role = Role.Checkbox,
-                onValueChange = { onToggle() }
+                onValueChange = { done = it }
             )
             .padding(vertical = 8.dp)
     ) {
@@ -62,8 +82,7 @@ fun TaskRowPreview() {
     BoscautoTheme {
         TaskRow(
             taskType = TaskType.OIL_CHANGE,
-            done = false,
-            onToggle = {}
+            initialDone = false
         )
     }
 }
