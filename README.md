@@ -92,7 +92,7 @@ Partido a partido 🙂. Iremos añadiendo piezas según las vayamos aprendiendo:
 - [x] Modelar las opciones con `enum` en lugar de `Int` (`TaskType`)
 - [x] Lista de órdenes con filtro "Solo pendientes"
 - [x] Pantalla de detalle de la orden (sin conectar todavía)
-- [ ] **Navegación** con Navigation 3: lista → detalle con claves `@Serializable` (`Home`, `Detail`)
+- [ ] **Navegación** con Navigation 3: lista → detalle con claves `@Serializable` (`HomeScreenKey`, `DetalScreenKey`)
   y un `NavDisplay`. La `TopAppBar` cambia el título según la pantalla y solo muestra el botón de
   volver cuando hay algo debajo en el back stack
 - [ ] **MVVM**: sacar el estado a un `ViewModel` con `StateFlow` (filtro, orden seleccionada y toggle

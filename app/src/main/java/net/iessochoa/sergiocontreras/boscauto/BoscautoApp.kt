@@ -9,9 +9,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -19,8 +16,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import net.iessochoa.sergiocontreras.boscauto.navigation.Detail
-import net.iessochoa.sergiocontreras.boscauto.navigation.Home
+import net.iessochoa.sergiocontreras.boscauto.navigation.DetalScreenKey
+import net.iessochoa.sergiocontreras.boscauto.navigation.HomeScreenKey
 import net.iessochoa.sergiocontreras.boscauto.ui.BoscautoViewModel
 import net.iessochoa.sergiocontreras.boscauto.ui.components.BackButton
 import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderDetailScreen
@@ -34,11 +31,11 @@ fun BoscautoApp(
 ) {
     BoscautoTheme {
 
-        val backStack = rememberNavBackStack(Home)
+        val backStack = rememberNavBackStack(HomeScreenKey)
 
         val onWorkOrderClick: (Int) -> Unit = { workOrderId ->
             viewModel.onWorkOrderClick(workOrderId)
-            backStack.add(Detail)
+            backStack.add(DetalScreenKey)
         }
 
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -73,7 +70,7 @@ fun BoscautoApp(
                 onBack = { backStack.removeLastOrNull() },
                 modifier = Modifier.padding(innerPadding),
                 entryProvider = entryProvider {
-                    entry<Home> {
+                    entry<HomeScreenKey> {
                         WorkOrderListScreen(
                             workOrders = visibleWorkOrders,
                             showOnlyPending = showOnlyPending,
@@ -81,7 +78,7 @@ fun BoscautoApp(
                             onWorkOrderClick = onWorkOrderClick
                         )
                     }
-                    entry<Detail> {
+                    entry<DetalScreenKey> {
                         WorkOrderDetailScreen(
                             workOrder = uiState.selectedWorkOrder,
                             onToggleDone = viewModel::onToggleDone
@@ -100,7 +97,7 @@ fun BoscautoApp(
 /** Título de la TopAppBar según la pantalla que está arriba del back stack. */
 @StringRes
 private fun titleFor(key: Any): Int = when (key) {
-    Home -> R.string.title_work_orders
-    Detail -> R.string.title_work_order_detail
+    HomeScreenKey -> R.string.title_work_orders
+    DetalScreenKey -> R.string.title_work_order_detail
     else -> R.string.app_name
 }

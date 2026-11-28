@@ -4,7 +4,7 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-object Home: NavKey
+object HomeScreenKey: NavKey
 
 @Serializable
-object Detail: NavKey
+object DetalScreenKey: NavKey
