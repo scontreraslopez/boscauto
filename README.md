@@ -90,7 +90,7 @@ Este es el recorrido completo con la app acabada. Léelo de izquierda a derecha 
 | Nivel | Qué hace falta | Nota |
 |---|---|---|
 | 0 | No hay `UiState`, o el ViewModel no se puede usar | 0 |
-| 1 | B1: `data class` con `val` y valores por defecto; `BoscautoUiState()` es válido | 0,5 |
+| 1 | B1: `data class` con `val` que guarda lo que necesita la UI (la lista, el filtro y el id de la orden seleccionada) | 0,5 |
 | 2 | B2: `MutableStateFlow` privado, `StateFlow` público y eventos con `update { it.copy(...) }` | 1,5 |
 | 3 | **B3: conectado, y el filtro sobrevive a la rotación** | 3 |
 | 4 | Los tres eventos funcionan bien (el *toggle* sin modificar la lista original) y no queda estado en `BoscautoApp` | 4 |
