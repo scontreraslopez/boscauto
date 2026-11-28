@@ -9,7 +9,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -18,7 +17,6 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
-import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.navigation.DetailScreen
 import net.iessochoa.sergiocontreras.boscauto.navigation.ListScreen
 import net.iessochoa.sergiocontreras.boscauto.ui.BoscautoViewModel
@@ -116,7 +114,7 @@ fun BoscautoApp(
                             onShowOnlyPendingChange = { viewModel.onShowOnlyPendingChange(it) },
                             onWorkOrderClick = {
                                 viewModel.onWorkOrderClick(id = it)
-                                backStack.add(DetailScreen) // Provisional
+                                backStack.add(DetailScreen)
                             },
                         )
                     }
