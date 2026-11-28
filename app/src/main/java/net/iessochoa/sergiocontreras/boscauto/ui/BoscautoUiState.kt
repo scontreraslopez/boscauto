@@ -11,9 +11,7 @@ package net.iessochoa.sergiocontreras.boscauto.ui
  *      · la lista de órdenes de trabajo,
  *      · si el filtro "Solo pendientes" está activo,
  *      · qué orden se ha seleccionado para ver su detalle.
- *  - Dale un valor por defecto a cada propiedad, así `BoscautoUiState()` crea el estado inicial.
- *  - Todas las propiedades con `val`: el estado no se modifica, se sustituye por una copia
- *    nueva con `copy(...)`.
- *  - Para la orden seleccionada, ¿te basta con guardar su id? Mira qué devuelve
- *    `WorkOrderRepository.getWorkOrder(id)` cuando el id no existe.
+ *  - Puedes darle un valor por defecto a cada propiedad, así `BoscautoUiState()` crea el estado inicial.
+ *  - Para la orden seleccionada basta con guardar la id, luego puedes filtrar getWorkOrder(id) para obtener la orden completa.
+ *
  */

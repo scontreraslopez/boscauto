@@ -20,14 +20,11 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
  * TODO (A3 · Estado) Cuando `TaskRow` sea stateless, esta pantalla tiene que pasarle el valor
- *  y el evento. Pero la pantalla tampoco guarda estado: el evento lo sube hacia arriba.
- *   1. Añade a la firma el parámetro:
- *          onToggleDone: () -> Unit,
- *   2. Llama a TaskRow con `done = workOrder.done` y `onToggle = onToggleDone`.
+ *  y el evento.
+ *   1. Actualiza la firma
+ *   2. Llama a TaskRow con los nuevos parámetros
  *   3. Actualiza la preview de abajo con la firma nueva.
- *   4. ¿Ya tienes el NavDisplay (C3)? Entonces BoscautoApp deja de compilar, porque la entry
- *      del detalle no le pasa el evento. De momento pásale `onToggleDone = { }`. En B3 lo
- *      conectarás al ViewModel.
+ *   4. Si en algún momento necesitas seguir avanzando. Usa lambdas vacíos y arréglalos luego
  */
 @Composable
 fun WorkOrderDetailScreen(

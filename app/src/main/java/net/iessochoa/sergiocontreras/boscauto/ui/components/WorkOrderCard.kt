@@ -34,8 +34,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *   Pista: La tercera línea no usa ni el nombre del enum ni el Boolean:
  *       - el texto de la tarea:  stringResource(workOrder.taskType.labelRes)
  *       - el texto del estado:   R.string.status_done si está hecha, R.string.status_pending si no
- *       - y los juntas con       stringResource(R.string.workorder_task_status, tarea, estado)
- *         ("%1$s · %2$s" en strings.xml).
+ *       - finalmente los juntas separados por el ·
  *
  *  NO cambies la firma: la lista ya la usa así. Comprueba el resultado en la preview de abajo.
  *
