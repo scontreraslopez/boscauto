@@ -17,7 +17,7 @@ import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (A1 · Composición) Esta tarjeta funciona (es clicable y ya es STATELESS: recibe la orden
+ * DONE (A1 · Composición) Esta tarjeta funciona (es clicable y ya es STATELESS: recibe la orden
  *  y el evento `onClick`), pero está fatal maquetada: todo sale en una línea, pegado al borde, y
  *  enseña `OIL_CHANGE` y `false` en lugar de textos para personas.
  *

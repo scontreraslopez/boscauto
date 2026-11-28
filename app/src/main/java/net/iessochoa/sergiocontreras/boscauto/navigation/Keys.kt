@@ -4,7 +4,7 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 /*
- * TODO (C1 · Navegación) Define aquí las claves de navegación de Navigation 3.
+ * DONE (C1 · Navegación) Define aquí las claves de navegación de Navigation 3.
  *
  * Pistas:
  *  - Si la pantalla no necesita argumentos, basta con un `object` (o `data object`).
@@ -16,4 +16,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 object ListScreen: NavKey
 
+@Serializable
 object DetailScreen: NavKey
