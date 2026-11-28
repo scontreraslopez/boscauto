@@ -25,7 +25,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.components.WorkOrderCard
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (A4 · Estado) Esta pantalla es STATEFUL: guarda el filtro con `remember` y además filtra
+ * DONE (A4 · Estado) Esta pantalla es STATEFUL: guarda el filtro con `remember` y además filtra
  *  ella misma. Por eso el filtro se pierde al rotar (y al volver del detalle).
  *
  *  Conviértela en STATELESS (state hoisting):

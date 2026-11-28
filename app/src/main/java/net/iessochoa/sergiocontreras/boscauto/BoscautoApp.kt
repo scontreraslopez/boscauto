@@ -38,7 +38,7 @@ fun BoscautoApp(
     BoscautoTheme {
 
         /*
-         * TODO (B3 · MVVM) Conecta el ViewModel. Desde aquí, BoscautoApp ya no guarda estado
+         * DONE (B3 · MVVM) Conecta el ViewModel. Desde aquí, BoscautoApp ya no guarda estado
          *  con `remember` (solo el back stack): ni la lista, ni el filtro que subiste en A4, ni
          *  el id de la orden que guardaste en C3. Todo eso lo da el ViewModel.
          *   Algunas pistas:
@@ -67,7 +67,12 @@ fun BoscautoApp(
          *
          */
         val backStack = rememberNavBackStack(ListScreen)
-
+        val visibleWorkOrders =
+            if (showOnlyPending) {
+                workOrders.filter { !it.done }
+            } else {
+                workOrders
+            }
 
         /*
          * DONE (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
@@ -106,11 +111,11 @@ fun BoscautoApp(
                 entryProvider = entryProvider {
                     entry<ListScreen> {
                         WorkOrderListScreen(
-                            workOrders = workOrders,
+                            workOrders = visibleWorkOrders,
                             showOnlyPending = showOnlyPending,
-                            onShowOnlyPendingChange = { /*TODO: viewModel.onShowOnlyPendingChange(it) */},
+                            onShowOnlyPendingChange = { viewModel.onShowOnlyPendingChange(it) },
                             onWorkOrderClick = {
-                                viewModel.onWorkOrderClick(it)
+                                viewModel.onWorkOrderClick(id = it)
                                 backStack.add(DetailScreen) // Provisional
                             },
                         )
@@ -118,7 +123,10 @@ fun BoscautoApp(
                     entry<DetailScreen> {
                         WorkOrderDetailScreen(
                             workOrder = selectedWorkOrder,
-                            onToggle = { /*TODO: viewModel.onShowOnlyPendingChange(it) */},
+                            onToggle = { viewModel.onToggleDone(
+                                id = selectedWorkOrder.id,
+                                done = it)
+                            },
                         )
                         // entry<Progress> igual, con uiState
                     }

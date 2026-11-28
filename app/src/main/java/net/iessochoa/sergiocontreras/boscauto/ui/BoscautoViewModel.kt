@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.update
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 
 /*
- * TODO (B2 · MVVM) Implementa el ViewModel de la app.
+ * DONE (B2 · MVVM) Implementa el ViewModel de la app.
  *
  * Pistas:
  *  - Guarda el estado en un flujo mutable PRIVADO, inicializado con las órdenes del
@@ -47,7 +47,30 @@ class BoscautoViewModel : ViewModel() {
 
     }
 
-    fun onToggleDone(id: Int)  {
+    fun onToggleDone(
+        id: Int,
+        done: Boolean
+    )  {
+        _uiState.update { currentState ->
+
+            val updatedWorkOrderList = currentState.workOrderList.map {
+                if(it.id == id) { it.copy(done = done) } else { it }
+            }
+
+            currentState.copy(
+                workOrderList = updatedWorkOrderList
+            )
+
+        }
+
+    }
+
+    fun onShowOnlyPendingChange(showOnlyPending: Boolean)  {
+        _uiState.update { currentState ->
+            currentState.copy(
+                showOnlyPending = showOnlyPending
+            )
+        }
 
     }
 

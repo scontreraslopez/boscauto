@@ -19,7 +19,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.components.TaskRow
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (A3 · Estado) Cuando `TaskRow` sea stateless, esta pantalla tiene que pasarle el valor
+ * DONE (A3 · Estado) Cuando `TaskRow` sea stateless, esta pantalla tiene que pasarle el valor
  *  y el evento.
  *   1. Actualiza la firma
  *   2. Llama a TaskRow con los nuevos parámetros
