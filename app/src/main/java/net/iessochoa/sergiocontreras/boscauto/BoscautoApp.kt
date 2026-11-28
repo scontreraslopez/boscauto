@@ -14,7 +14,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  * Raíz de la UI: aplica el tema y monta el `Scaffold`.
  *
  * Ahora mismo solo enseña la lista. ⚠️ Antes de tocar nada, lee el README.md (raíz del
- * proyecto). Es el enunciado: te explica cada ejercicio y qué hacer si uno no te sale.
+ * proyecto). Es el enunciado: qué hace la app, cómo se corrige y una ruta sugerida.
  *
  *  A · Composición y estado  A1 WorkOrderCard · A2 TaskRow · A3 WorkOrderDetailScreen
  *                            · A4 WorkOrderListScreen
@@ -44,6 +44,10 @@ fun BoscautoApp() {
          *  Las funciones del ViewModel se pueden pasar como referencia: `viewModel::onAlgo`.
          *  ¿Te falta algo del bloque A? Conecta solo lo que tengas (sin A4, solo la lista; sin A3,
          *  el detalle sin evento).
+         *  ¿Aún no tienes el NavDisplay (C3)? Conecta solo la lista; el clic y el detalle los
+         *  conectarás en C3.
+         *  Comprueba: con el filtro activo, rota → sigue activo. Marca la tarea y vuelve → en la
+         *  lista sale "Terminada". Rota estando en el detalle → sigue la misma orden.
          *
          *  Imports: androidx.lifecycle.viewmodel.compose.viewModel
          *           androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -85,10 +89,15 @@ fun BoscautoApp() {
              *                               id en `selectedId` y navega al detalle.
              *   3. entry<DetalScreenKey> -> WorkOrderDetailScreen con la orden
              *                               `WorkOrderRepository.getWorkOrder(selectedId)`.
-             *  Con esta versión, marcar la tarea todavía no llega a la lista: eso se conecta en B3.
+             *  Con esta versión, marcar la tarea todavía no llega a la lista, y si rotas estando
+             *  en el detalle puede salir la orden de error (id -1). Es normal: se arregla en B3.
+             *  Comprueba: pulsas una orden → ves SU detalle (mira la matrícula); atrás → lista.
              *
              *  ¿Ya tienes el ViewModel conectado (B3)? Entonces no hace falta el `remember`: al
              *  pulsar, avisa al ViewModel, y el detalle usa la orden del `uiState`.
+             *  ¿Ya tienes A3? El detalle necesita el evento: de momento, `onToggleDone = { }`.
+             *  ¿Ya tienes A4? La lista necesita el filtro que subiste aquí. Déjalo FUERA de la
+             *  entry, junto al back stack, o se perderá al ir al detalle.
              *
              *  Imports: androidx.navigation3.runtime.entryProvider
              *           androidx.navigation3.ui.NavDisplay

@@ -35,6 +35,8 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *          onToggle: () -> Unit,   // el evento, avisa hacia fuera
  *   3. En `toggleable`, en lugar de cambiar `done`, llama a `onToggle()`.
  *   4. Actualiza la preview de abajo con la firma nueva.
+ *   ⚠️ Al cambiar la firma, WorkOrderDetailScreen deja de compilar. Es lo esperado: lo arreglas
+ *      en A3, que va justo después.
  *
  *  Fíjate en `WorkOrderCard`: es un ejemplo de componente que ya es stateless.
  */

@@ -18,21 +18,16 @@ No es tiempo perdido.
 **Este enunciado es tu brújula.** El examen es una secuencia de ejercicios cortos, agrupados en
 tres bloques (**A**, **B** y **C**). Cada ejercicio tiene un identificador (**A1**, **A2**… **C4**)
 y en el código hay un `TODO` con ese mismo identificador. En todo momento tienes que saber en qué
-ejercicio estás. Cada ejercicio te dice:
-
-- 📍 **Dónde**: qué archivo abrir.
-- 🎯 **Qué conseguir**: el objetivo, sin la solución.
-- ✅ **Cómo sabes que está bien**: qué comprobar.
-- ➡️ **Siguiente**: a dónde ir después, si sigues la ruta sugerida (apartado 7).
-- 🆘 **Si no te sale**: ⏭ a qué ejercicio puedes saltar, o ⛔ si ese bloque se acaba ahí.
+ejercicio estás.
 
 Reglas del juego:
 
 - **Hay una ruta sugerida** (apartado 7): primero una app que funcione y luego a subir nota.
-  Es una sugerencia: hazlo en el orden en que te sientas más cómodo, respetando el mapa de
-  dependencias. Si sabes hacer el ejercicio, hazlo. Si no, mira su 🆘.
+  Es una sugerencia: hazlo en el orden en que te sientas más cómodo. Dentro de cada bloque, eso
+  sí, ve en orden (A2 antes que A3, B1 → B2 → B3, C1 → C2 → C3 → C4).
+- **Si un ejercicio se te atasca, no te quedes ahí.** Déjalo compilando y pasa a otro.
 - **Al terminar cada ejercicio la app debe compilar.** Si un ejercicio rompe la compilación a
-  propósito, el enunciado te avisa y te dice en qué ejercicio se arregla.
+  propósito, su `TODO` te avisa (⚠️) y te dice en qué ejercicio se arregla.
 - **Antes de saltar, deja el proyecto compilando.** Deshaz con `Ctrl+Z` o, en el archivo,
   clic derecho → **Local History → Show History** y vuelve a una versión anterior. También puedes utilizar git.
 - **El "cómo" está en el código.** Cada ejercicio tiene un comentario `TODO (A1 · …)` con pistas
@@ -73,8 +68,8 @@ Este es el recorrido completo con la app acabada. Léelo de izquierda a derecha 
 
 1. ⛔ **Si el proyecto no compila, o la app se cierra al arrancar, la nota es 0.** Se corrige tal
    cual lo entregas: no se arregla nada al corregir.
-2. **Solo puntúa lo que funciona.** Un nivel se consigue cuando su comprobación (✅) se cumple en la
-   app o en la *preview*. El código comentado o que no se ejecuta no cuenta.
+2. **Solo puntúa lo que funciona.** Un nivel se consigue cuando lo que describe se ve funcionando
+   en la app o en la *preview*. El código comentado o que no se ejecuta no cuenta.
 3. **Los niveles se acumulan.** Para tener un nivel tienes que cumplir también los anteriores.
    Cuenta el nivel más alto al que llegas, no se suman niveles sueltos.
 
@@ -106,7 +101,7 @@ Este es el recorrido completo con la app acabada. Léelo de izquierda a derecha 
 |---|---|---|
 | 0 | No hay claves | 0 |
 | 1 | C1 + C2: claves `@Serializable` que son `NavKey`, y back stack creado | 0,5 |
-| 2 | **C3: al pulsar una orden se ve su detalle, y *atrás* vuelve a la lista** (la primera versión, sin ViewModel, vale) | 1,5 |
+| 2 | **C3: al pulsar una orden se ve su detalle, y *atrás* vuelve a la lista** (vale la versión sin ViewModel que propone su `TODO`) | 1,5 |
 | 3 | C4: el título cambia según la pantalla, y la flecha solo sale en el detalle y vuelve | 2,5 |
 | 4 | Todo integrado: el recorrido de las capturas del apartado 1 funciona entero (la tarea marcada se ve en la lista y el filtro se mantiene al volver) | 3 |
 
@@ -222,8 +217,8 @@ cada cosa y cómo se corrige. Ahora, ejercicio a ejercicio.
 ### Ruta sugerida: primero un MVP
 
 Es una **sugerencia**, no una obligación. Si te sientes más cómodo haciendo los bloques en orden
-(A → B → C) o de otra forma, adelante: solo tienes que respetar las flechas del mapa de
-dependencias. Cuando un ejercicio cambia según lo que ya tengas hecho, lo verás marcado con 🔀.
+(A → B → C) o de otra forma, adelante. Cuando un ejercicio cambia según lo que ya tengas hecho, su
+`TODO` te lo dice (busca *«¿Ya tienes…?»*).
 
 La idea de la ruta es tener cuanto antes una app que **funcione**, un MVP (lista → detalle →
 volver), y a partir de ahí ir subiendo nota. Así, pase lo que pase, entregas algo que compila y se
@@ -236,7 +231,7 @@ puede usar.
 | 2 · El ViewModel | B1 → B2 | El ViewModel existe y compila, aunque todavía no se usa |
 | 3 · Estado | A2 → A3 → A4 | Los componentes son *stateless* |
 | 4 · Conectar | B3 | El filtro sobrevive a la rotación y la tarea marcada se ve en la lista |
-| 5 · Repaso | Apartado 8 | Revisas el checklist y entregas |
+| 5 · Repaso | — | Compruebas que compila y repasas el recorrido de las capturas (apartado 1) |
 
 ¿Por qué B3 va al final? Porque conecta el ViewModel con las pantallas, y para conectarlas tienen
 que recibir el estado por parámetro: eso es justo lo que haces en A2–A4.
