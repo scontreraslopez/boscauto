@@ -41,15 +41,11 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 @Composable
 fun WorkOrderListScreen(
     workOrders: List<WorkOrder>,
+    showOnlyPending: Boolean,
+    onShowOnlyPendingChange: (Boolean) -> Unit,
     onWorkOrderClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showOnlyPending by remember { mutableStateOf(false) }
-    val visibleWorkOrders = if (showOnlyPending) {
-        workOrders.filter { !it.done }
-    } else {
-        workOrders
-    }
 
     Column(
         modifier = modifier
@@ -57,7 +53,7 @@ fun WorkOrderListScreen(
     ) {
         FilterChip(
             selected = showOnlyPending,
-            onClick = { showOnlyPending = !showOnlyPending },
+            onClick = { onShowOnlyPendingChange(!showOnlyPending) },
             label = { Text(text = stringResource(R.string.filter_only_pending)) },
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -71,7 +67,7 @@ fun WorkOrderListScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
 
         ) {
-            visibleWorkOrders.forEach { workOrder ->
+            workOrders.forEach { workOrder ->
                 WorkOrderCard(
                     workOrder = workOrder,
                     onClick = { onWorkOrderClick(workOrder.id) }
@@ -86,6 +82,8 @@ fun WorkOrderListScreen(
 fun WorkOrderListScreenPreview() {
     BoscautoTheme {
         WorkOrderListScreen(
+            showOnlyPending = false,
+            onShowOnlyPendingChange = {},
             workOrders = WorkOrderRepository.getWorkOrders(),
             onWorkOrderClick = {}
         )

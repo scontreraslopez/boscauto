@@ -29,6 +29,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 @Composable
 fun WorkOrderDetailScreen(
     workOrder: WorkOrder,
+    onToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -51,7 +52,8 @@ fun WorkOrderDetailScreen(
         Spacer(modifier = Modifier.height(16.dp))
         TaskRow(
             taskType = workOrder.taskType,
-            initialDone = workOrder.done
+            done = workOrder.done,
+            onToggle = onToggle
         )
     }
 }
@@ -61,7 +63,8 @@ fun WorkOrderDetailScreen(
 fun WorkOrderDetailScreenPreview() {
     BoscautoTheme {
         WorkOrderDetailScreen(
-            workOrder = WorkOrderRepository.getWorkOrders().first()
+            workOrder = WorkOrderRepository.getWorkOrders().first(),
+            onToggle = {}
         )
     }
 }

@@ -69,7 +69,7 @@ fun WorkOrderCard(
                 style = MaterialTheme.typography.bodyMedium
             )
             Text(
-                text = "${taskText} · ${taskStatusText}",
+                text = "$taskText · $taskStatusText",
                 style = MaterialTheme.typography.bodySmall
             )
         }

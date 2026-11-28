@@ -1,6 +1,11 @@
 package net.iessochoa.sergiocontreras.boscauto.ui
 
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 
 /*
  * TODO (B2 · MVVM) Implementa el ViewModel de la app.
@@ -19,5 +24,31 @@ import androidx.lifecycle.ViewModel
  */
 
 class BoscautoViewModel : ViewModel() {
+
+    private val workOrders = WorkOrderRepository.getWorkOrders()
+    private val errorWorkOrderId = WorkOrderRepository.ERROR_WORK_ORDER.id
+
+    private val _uiState = MutableStateFlow(
+        BoscautoUiState(
+            workOrderList = workOrders,
+            showOnlyPending = false,
+            selectedWorkOrderId = errorWorkOrderId
+        )
+
+    )
+    val uiState: StateFlow<BoscautoUiState> = _uiState.asStateFlow()
+
+    fun onWorkOrderClick(id: Int)  {
+        _uiState.update { currentState ->
+            currentState.copy(
+                selectedWorkOrderId = id
+            )
+        }
+
+    }
+
+    fun onToggleDone(id: Int)  {
+
+    }
 
 }

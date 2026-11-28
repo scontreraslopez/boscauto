@@ -24,7 +24,7 @@ import net.iessochoa.sergiocontreras.boscauto.model.TaskType
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (A2 · Estado) Este componente es STATEFUL: guarda su propio `done` con `remember`.
+ * DONE (A2 · Estado) Este componente es STATEFUL: guarda su propio `done` con `remember`.
  *  Por eso la casilla se marca, pero el cambio no sale de aquí (en la lista la orden
  *  sigue pendiente) y se pierde al rotar.
  *
@@ -45,10 +45,10 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 @Composable
 fun TaskRow(
     taskType: TaskType,
-    initialDone: Boolean,
+    done: Boolean,
+    onToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var done by remember { mutableStateOf(initialDone) }
 
     val taskName = stringResource(taskType.labelRes)
     Row(
@@ -58,7 +58,7 @@ fun TaskRow(
             .toggleable(
                 value = done,
                 role = Role.Checkbox,
-                onValueChange = { done = it }
+                onValueChange = onToggle
             )
             .padding(vertical = 8.dp)
     ) {
@@ -86,7 +86,8 @@ fun TaskRowPreview() {
     BoscautoTheme {
         TaskRow(
             taskType = TaskType.OIL_CHANGE,
-            initialDone = false
+            done = false,
+            onToggle = {}
         )
     }
 }

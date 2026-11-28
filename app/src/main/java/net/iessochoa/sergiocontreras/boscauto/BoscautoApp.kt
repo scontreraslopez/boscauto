@@ -8,9 +8,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -18,6 +21,7 @@ import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.navigation.DetailScreen
 import net.iessochoa.sergiocontreras.boscauto.navigation.ListScreen
+import net.iessochoa.sergiocontreras.boscauto.ui.BoscautoViewModel
 import net.iessochoa.sergiocontreras.boscauto.ui.components.BackButton
 import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderDetailScreen
 import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderListScreen
@@ -28,7 +32,9 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BoscautoApp() {
+fun BoscautoApp(
+    viewModel: BoscautoViewModel = viewModel()
+) {
     BoscautoTheme {
 
         /*
@@ -49,7 +55,10 @@ fun BoscautoApp() {
          *
          */
 
-        val workOrders = remember { WorkOrderRepository.getWorkOrders() }
+        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+        val workOrders = uiState.workOrderList
+        val showOnlyPending = uiState.showOnlyPending
+        val selectedWorkOrder = workOrders.find { it.id == uiState.selectedWorkOrderId } ?: WorkOrderRepository.ERROR_WORK_ORDER
 
         /*
          * DONE (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
@@ -58,8 +67,6 @@ fun BoscautoApp() {
          *
          */
         val backStack = rememberNavBackStack(ListScreen)
-
-        val provisionalWorkOrder = WorkOrderRepository.ERROR_WORK_ORDER
 
 
         /*
@@ -100,14 +107,18 @@ fun BoscautoApp() {
                     entry<ListScreen> {
                         WorkOrderListScreen(
                             workOrders = workOrders,
+                            showOnlyPending = showOnlyPending,
+                            onShowOnlyPendingChange = { /*TODO: viewModel.onShowOnlyPendingChange(it) */},
                             onWorkOrderClick = {
+                                viewModel.onWorkOrderClick(it)
                                 backStack.add(DetailScreen) // Provisional
                             },
                         )
                     }
                     entry<DetailScreen> {
                         WorkOrderDetailScreen(
-                            workOrder = provisionalWorkOrder
+                            workOrder = selectedWorkOrder,
+                            onToggle = { /*TODO: viewModel.onShowOnlyPendingChange(it) */},
                         )
                         // entry<Progress> igual, con uiState
                     }
