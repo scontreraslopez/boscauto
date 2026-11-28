@@ -24,9 +24,9 @@ import net.iessochoa.sergiocontreras.boscauto.model.TaskType
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (Estado · 1) Este componente es STATEFUL: guarda su propio `done` con `remember`.
- *  Por eso la casilla se marca, pero el cambio no sale de aquí (la lista sigue diciendo
- *  "Pendiente") y se pierde al rotar.
+ * TODO (A2 · Estado) Este componente es STATEFUL: guarda su propio `done` con `remember`.
+ *  Por eso la casilla se marca, pero el cambio no sale de aquí (en la lista la orden
+ *  sigue pendiente) y se pierde al rotar.
  *
  *  Conviértelo en STATELESS (state hoisting):
  *   1. Borra el `var done by remember { ... }`.

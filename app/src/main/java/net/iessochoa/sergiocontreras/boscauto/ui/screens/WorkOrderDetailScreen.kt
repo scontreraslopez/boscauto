@@ -19,7 +19,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.components.TaskRow
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (Estado · 2) Cuando `TaskRow` sea stateless, esta pantalla tiene que pasarle el valor
+ * TODO (A3 · Estado) Cuando `TaskRow` sea stateless, esta pantalla tiene que pasarle el valor
  *  y el evento. Pero la pantalla tampoco guarda estado: el evento lo sube hacia arriba.
  *   1. Añade a la firma el parámetro:
  *          onToggleDone: () -> Unit,

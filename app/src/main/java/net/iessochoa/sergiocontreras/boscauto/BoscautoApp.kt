@@ -16,17 +16,19 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  * Ahora mismo solo enseña la lista. ⚠️ Antes de tocar nada, lee ENUNCIADO.md (raíz del
  * proyecto): te dice en qué orden hacer los `TODO` y qué hacer si uno no te sale.
  *
- *  Ejercicios 1–3  → Estado · 1–3      (TaskRow, WorkOrderDetailScreen, WorkOrderListScreen)
- *  Ejercicios 4–6  → MVVM · 1–3        (BoscautoUiState, BoscautoViewModel y conectarlo aquí)
- *  Ejercicios 7–10 → Navegación · 1–4  (Keys.kt y aquí: back stack, NavDisplay y TopAppBar)
+ *  A · Composición y estado  A1 WorkOrderCard · A2 TaskRow · A3 WorkOrderDetailScreen
+ *                            · A4 WorkOrderListScreen
+ *  B · MVVM                  B1 BoscautoUiState · B2 BoscautoViewModel · B3 conectarlo aquí
+ *  C · Navegación            C1 Keys.kt · C2 back stack · C3 NavDisplay · C4 TopAppBar
+ *                            (C2–C4, aquí)
  */
 @Composable
 fun BoscautoApp() {
     BoscautoTheme {
 
         /*
-         * TODO (MVVM · 3) El estado ya no se crea aquí con `remember` (ni la lista ni el filtro
-         *  que subiste en Estado · 3): lo da el ViewModel.
+         * TODO (B3 · MVVM) El estado ya no se crea aquí con `remember` (ni la lista ni el filtro
+         *  que subiste en A4): lo da el ViewModel.
          *  - Recibe el ViewModel como parámetro de BoscautoApp con un valor por defecto:
          *        viewModel: BoscautoViewModel = viewModel()
          *  - Lee el estado con
@@ -43,14 +45,14 @@ fun BoscautoApp() {
         val workOrders = remember { WorkOrderRepository.getWorkOrders() }
 
         /*
-         * TODO (Navegación · 2) Crea el back stack. Empieza con la pantalla de la lista:
+         * TODO (C2 · Navegación) Crea el back stack. Empieza con la pantalla de la lista:
          *        val backStack = rememberNavBackStack(HomeScreenKey)
          *  Para ir a otra pantalla se añade su clave (`add`); para volver se quita la última
          *  (`removeLastOrNull`).
          */
 
         /*
-         * TODO (Navegación · 4) Añade al Scaffold una `topBar` con una `TopAppBar`:
+         * TODO (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
          *  - El título cambia según la pantalla que está arriba del back stack (`backStack.last()`).
          *    Tienes los textos en strings.xml: `title_work_orders` y `title_work_order_detail`.
          *    Un `when` sobre la clave te sirve para elegir el texto.
@@ -62,7 +64,7 @@ fun BoscautoApp() {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
             /*
-             * TODO (Navegación · 3) Sustituye la llamada directa a WorkOrderListScreen por un
+             * TODO (C3 · Navegación) Sustituye la llamada directa a WorkOrderListScreen por un
              *  `NavDisplay(backStack = ..., onBack = ..., entryProvider = entryProvider { ... })`
              *  con una `entry<...>` por cada clave:
              *   - HomeScreenKey  -> WorkOrderListScreen. Al pulsar una orden se guarda cuál es

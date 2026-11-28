@@ -25,7 +25,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.components.WorkOrderCard
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 
 /*
- * TODO (Estado · 3) Esta pantalla es STATEFUL: guarda el filtro con `remember` y además filtra
+ * TODO (A4 · Estado) Esta pantalla es STATEFUL: guarda el filtro con `remember` y además filtra
  *  ella misma. Por eso el filtro se pierde al rotar (y al volver del detalle).
  *
  *  Conviértela en STATELESS (state hoisting):
@@ -38,7 +38,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *   5. Actualiza la preview de abajo con la firma nueva.
  *   6. BoscautoApp ya no compila: ahora es él quien tiene que dar el valor y el evento.
  *      De momento, mueve allí el `var showOnlyPending by remember { ... }` y el filtrado,
- *      y pásale a la pantalla la lista ya filtrada. En MVVM · 3 lo cambiarás por el ViewModel.
+ *      y pásale a la pantalla la lista ya filtrada. En B3 lo cambiarás por el ViewModel.
  */
 @Composable
 fun WorkOrderListScreen(

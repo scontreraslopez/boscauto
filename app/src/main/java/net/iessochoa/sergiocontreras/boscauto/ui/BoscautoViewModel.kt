@@ -3,7 +3,7 @@ package net.iessochoa.sergiocontreras.boscauto.ui
 import androidx.lifecycle.ViewModel
 
 /*
- * TODO (MVVM · 2) Implementa el ViewModel de la app.
+ * TODO (B2 · MVVM) Implementa el ViewModel de la app.
  *
  * Pistas:
  *  - Guarda el estado en un flujo mutable PRIVADO, inicializado con las órdenes del

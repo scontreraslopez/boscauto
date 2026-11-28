@@ -1,7 +1,7 @@
 package net.iessochoa.sergiocontreras.boscauto.ui
 
 /*
- * TODO (MVVM · 1) Crea aquí el estado de la UI: `data class BoscautoUiState(...)`.
+ * TODO (B1 · MVVM) Crea aquí el estado de la UI: `data class BoscautoUiState(...)`.
  *
  * Pistas:
  *  - Es una "foto" de todo lo que la UI necesita para pintarse. Solo datos, nada de lógica de
