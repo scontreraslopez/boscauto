@@ -1,11 +1,16 @@
 package net.iessochoa.sergiocontreras.boscauto
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -13,6 +18,7 @@ import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.navigation.DetailScreen
 import net.iessochoa.sergiocontreras.boscauto.navigation.ListScreen
+import net.iessochoa.sergiocontreras.boscauto.ui.components.BackButton
 import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderDetailScreen
 import net.iessochoa.sergiocontreras.boscauto.ui.screens.WorkOrderListScreen
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
@@ -20,6 +26,7 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
 /**
  *  Ruta sugerida (no obligatoria): A1 → C1 C2 C3 C4 → B1 B2 → A2 A3 A4 → B3
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BoscautoApp() {
     BoscautoTheme {
@@ -56,14 +63,26 @@ fun BoscautoApp() {
 
 
         /*
-         * TODO (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
+         * DONE (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
          *  - El título cambia según la pantalla que está arriba del back stack (`backStack.last()`).
          *    Tienes los textos en strings.xml: `title_work_orders` y `title_work_order_detail`.
          *    En T08, tienes un buen ejemplo con titleFor, aunque también puedes usar un when
          *  - En `navigationIcon` usa el componente `BackButton` (ui/components), pero SOLO cuando
          *    haya algo debajo en el back stack: el botón de arriba nunca debe sacar de la app.
          */
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                TopAppBar(
+                    title = { Text(stringResource(titleFor(backStack.last()))) },
+                    navigationIcon = {
+                        if (backStack.size > 1) { // Arriba nunca saca de la app
+                            BackButton(onClick = { backStack.removeLastOrNull() })
+                        }
+                    }
+                )
+            }
+        ) { innerPadding ->
 
             /*
              * DONE (C3 · Navegación) Implementa el NavDisplay. No olvides pasarle a NavDisplay el
@@ -71,6 +90,7 @@ fun BoscautoApp() {
              *
 
              */
+
 
             NavDisplay(
                 backStack = backStack,
@@ -96,4 +116,11 @@ fun BoscautoApp() {
         }
     }
 
+}
+
+@StringRes
+private fun titleFor(key: Any): Int = when (key) {
+    ListScreen -> R.string.title_work_orders
+    DetailScreen -> R.string.title_work_order_detail
+    else -> R.string.app_name
 }
