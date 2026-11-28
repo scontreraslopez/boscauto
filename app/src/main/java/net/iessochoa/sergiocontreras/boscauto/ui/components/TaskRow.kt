@@ -29,16 +29,18 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *  sigue pendiente) y se pierde al rotar.
  *
  *  Conviértelo en STATELESS (state hoisting):
+ *
  *   1. Borra el `var done by remember { ... }`.
  *   2. Cambia el parámetro `initialDone` por estos dos:
- *          done: Boolean,          // el valor, viene de fuera
- *          onToggle: () -> Unit,   // el evento, avisa hacia fuera
- *   3. En `toggleable`, en lugar de cambiar `done`, llama a `onToggle()`.
+ *          - un parámetro (p.ej done) para el valor
+ *          - un parámetro (por ejemplo onToggle) para el evento
+ *   3. En `toggleable`, en lugar de cambiar `done`, llama al evento de la firma.
  *   4. Actualiza la preview de abajo con la firma nueva.
+ *
  *   ⚠️ Al cambiar la firma, WorkOrderDetailScreen deja de compilar. Es lo esperado: lo arreglas
  *      en A3, que va justo después.
  *
- *  Fíjate en `WorkOrderCard`: es un ejemplo de componente que ya es stateless.
+ *  Puedes fijarte en `WorkOrderCard`: es un ejemplo de componente que ya es stateless.
  */
 @Composable
 fun TaskRow(
