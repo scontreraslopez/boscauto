@@ -1,11 +1,17 @@
 package net.iessochoa.sergiocontreras.boscauto.ui.components
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import net.iessochoa.sergiocontreras.boscauto.R
 import net.iessochoa.sergiocontreras.boscauto.data.WorkOrderRepository
 import net.iessochoa.sergiocontreras.boscauto.model.WorkOrder
 import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
@@ -40,14 +46,34 @@ fun WorkOrderCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+
+    val taskText = stringResource(workOrder.taskType.labelRes)
+    val taskStatusText = if(workOrder.done) {
+        stringResource(R.string.status_done)
+    } else {
+        stringResource(R.string.status_pending)
+    }
+
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth()
     ) {
-        Text(
-            text = "${workOrder.vehicle.plate} ${workOrder.vehicle.model} " +
-                "${workOrder.taskType} ${workOrder.done}"
-        )
+        Column (
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = workOrder.vehicle.plate,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = workOrder.vehicle.model,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Text(
+                text = "${taskText} · ${taskStatusText}",
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
     }
 }
 
