@@ -16,12 +16,8 @@ import androidx.lifecycle.ViewModel
  *  - Marcar/desmarcar una tarea como hecha: una `data class` no se modifica; genera una lista
  *    nueva (`map`) donde la orden afectada se sustituye por su `copy(done = ...)`.
  *
- * Imports que vas a necesitar (Android Studio te los sugiere con Alt+Enter):
- *    kotlinx.coroutines.flow.MutableStateFlow
- *    kotlinx.coroutines.flow.StateFlow
- *    kotlinx.coroutines.flow.asStateFlow
- *    kotlinx.coroutines.flow.update
  */
+
 class BoscautoViewModel : ViewModel() {
 
 }

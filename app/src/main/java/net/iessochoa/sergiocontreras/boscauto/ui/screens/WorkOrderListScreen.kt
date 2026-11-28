@@ -34,14 +34,9 @@ import net.iessochoa.sergiocontreras.boscauto.ui.theme.BoscautoTheme
  *          showOnlyPending: Boolean,                  // el valor
  *          onShowOnlyPendingChange: (Boolean) -> Unit, // el evento, con el valor nuevo
  *   3. En el FilterChip llama a `onShowOnlyPendingChange(!showOnlyPending)`.
- *   4. Quita el filtrado de aquí: la pantalla pinta las `workOrders` que le llegan, tal cual.
+ *   4. Quita el filtrado de aquí (visibleWorkOrders): la pantalla pinta las `workOrders` que le llegan, tal cual.
  *   5. Actualiza la preview de abajo con la firma nueva.
- *   6. BoscautoApp ya no compila: ahora es él quien tiene que dar el valor y el evento.
- *      De momento, mueve allí el `var showOnlyPending by remember { ... }` y el filtrado,
- *      y pásale a la pantalla la lista ya filtrada. En B3 lo cambiarás por el ViewModel.
- *      ⚠️ Si ya tienes el NavDisplay (C3), pon el `remember` ARRIBA, junto al back stack, y
- *      NO dentro de la `entry<HomeScreenKey>`: al ir al detalle la lista sale de pantalla y
- *      todo lo que guarde con `remember` se pierde.
+ *   6. Arregla BoscautoApp ya no compila: ahora es él quien tiene que dar el valor y el evento.
  */
 @Composable
 fun WorkOrderListScreen(
